@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="docker-compose.yml" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="TransferSystem.Api/TransferSystem.Api.csproj" />
+  <Project Path="TransferSystem.Application/TransferSystem.Application.csproj" />
+  <Project Path="TransferSystem.Domain/TransferSystem.Domain.csproj" />
+  <Project Path="TransferSystem.Infrastructure/TransferSystem.Infrastructure.csproj" />
+  <Project Path="TransferSystem.Tests/TransferSystem.Tests.csproj" />
+</Solution>

@@ -1,0 +1,13 @@
+
+version: '3.4'
+
+services:
+  transfer-api:
+    image: transfer-system-api
+    build:
+      context: .
+      dockerfile: TransferSystem.Api/Dockerfile
+    ports:
+      - "5169:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development

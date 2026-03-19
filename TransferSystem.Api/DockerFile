@@ -1,0 +1,19 @@
+﻿
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+COPY ["TransferSystem.Api/TransferSystem.Api.csproj", "TransferSystem.Api/"]
+COPY ["TransferSystem.Application/TransferSystem.Application.csproj", "TransferSystem.Application/"]
+COPY ["TransferSystem.Domain/TransferSystem.Domain.csproj", "TransferSystem.Domain/"]
+COPY ["TransferSystem.Infrastructure/TransferSystem.Infrastructure.csproj", "TransferSystem.Infrastructure/"]
+
+RUN dotnet restore "TransferSystem.Api/TransferSystem.Api.csproj"
+
+COPY . .
+WORKDIR "/src/TransferSystem.Api"
+RUN dotnet publish "TransferSystem.Api.csproj" -c Release -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
+WORKDIR /app
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "TransferSystem.Api.dll"]
